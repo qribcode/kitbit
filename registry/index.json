@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "items": [
+    {
+      "name": "@kitbit/login-form",
+      "version": "0.1.0",
+      "about": "Email sign in form",
+      "preview": null,
+      "words": ["login", "sign in", "email", "form", "auth"]
+    }
+  ]
+}

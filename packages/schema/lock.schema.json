@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kitbit.dev/schemas/lock.schema.json",
+  "title": "kitbit lock file (kitbit.lock)",
+  "description": "One entry per component tag the app uses. Maps the component name to the exact version that the build resolved.",
+  "type": "object",
+  "propertyNames": {
+    "pattern": "^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["version", "hash", "resolved"],
+    "additionalProperties": false,
+    "properties": {
+      "version": {
+        "type": "string",
+        "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+      },
+      "hash": {
+        "type": "string",
+        "pattern": "^sha256-[A-Za-z0-9+/=]+$"
+      },
+      "resolved": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL of the exact version in the registry."
+      }
+    }
+  }
+}

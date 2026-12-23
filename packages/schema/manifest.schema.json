@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kitbit.dev/schemas/manifest.schema.json",
+  "title": "kitbit component manifest",
+  "description": "The info file for one version of a kitbit component. Agents read this first.",
+  "type": "object",
+  "required": ["name", "version", "about", "props", "hash"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Publisher and component name, as @publisher/component.",
+      "pattern": "^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$",
+      "examples": ["@kitbit/login-form"]
+    },
+    "version": {
+      "type": "string",
+      "description": "Exact version. Publishing a version is permanent.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$",
+      "examples": ["0.1.0"]
+    },
+    "about": {
+      "type": "string",
+      "description": "One short line in plain words. Used by search.",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "props": {
+      "type": "array",
+      "description": "The contract between the component and the host app.",
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+          },
+          "type": {
+            "type": "string",
+            "description": "TypeScript type, written as text.",
+            "minLength": 1
+          },
+          "default": {
+            "description": "Default value, if any."
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "variant": {
+      "type": "array",
+      "description": "Allowed values for the variant prop.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "size": {
+      "type": "array",
+      "description": "Allowed values for the size prop.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "needs": {
+      "type": "string",
+      "description": "What the component touches: keys, network calls, storage."
+    },
+    "theme": {
+      "type": "string",
+      "description": "How the component adapts to the host look."
+    },
+    "preview": {
+      "type": "string",
+      "description": "File name of the preview image, shown in the default theme."
+    },
+    "files": {
+      "type": "integer",
+      "description": "Number of source files in the bundle.",
+      "minimum": 1
+    },
+    "hash": {
+      "type": "string",
+      "description": "Hash of the bundle, base64 encoded sha256.",
+      "pattern": "^sha256-[A-Za-z0-9+/=]+$"
+    }
+  }
+}

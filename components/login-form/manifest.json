@@ -1,0 +1,43 @@
+{
+  "name": "@kitbit/login-form",
+  "version": "0.1.0",
+  "about": "Email sign in form",
+  "props": [
+    {
+      "name": "email",
+      "type": "string",
+      "required": true,
+      "description": "Email address to start with."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(values: LoginValues) => Promise<void>",
+      "required": true,
+      "description": "Called with the email and the remember flag when the form is valid."
+    },
+    {
+      "name": "showRemember",
+      "type": "boolean",
+      "default": false,
+      "description": "Show the remember me checkbox."
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"compact\"",
+      "default": "default",
+      "description": "compact hides the heading and labels."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "md",
+      "description": "Control height and padding."
+    }
+  ],
+  "variant": ["default", "compact"],
+  "size": ["sm", "md"],
+  "needs": "no keys, no network calls, no storage",
+  "theme": "uses host tokens (shadcn names), no hardcoded colors",
+  "files": 1,
+  "hash": "sha256-zmAu0fPwflc9JjBtrUSWgtc+TLkTHR+tTV1ePo1d1FA="
+}

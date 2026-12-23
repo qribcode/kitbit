@@ -1,0 +1,7 @@
+{
+  "name": "@kitbit/login-form",
+  "version": "0.1.0",
+  "hash": "sha256-zmAu0fPwflc9JjBtrUSWgtc+TLkTHR+tTV1ePo1d1FA=",
+  "source": "../../../components/login-form/login-form.tsx",
+  "note": "Skeleton only: the bundle format is not settled yet. The hash covers the source file at this path in the repository."
+}

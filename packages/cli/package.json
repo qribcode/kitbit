@@ -1,0 +1,20 @@
+{
+  "name": "kitbit",
+  "version": "0.0.1",
+  "description": "components by tag, for agents and people. The kitbit CLI.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "kitbit": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@kitbit/schema": "workspace:*"
+  }
+}
